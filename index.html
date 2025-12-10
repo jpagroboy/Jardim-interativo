@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Jardim Interativo </title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: Arial, sans-serif; background:#eef6f2; padding:20px; margin:0; }
+    .container { max-width:900px; margin:auto; background:#fff; padding:20px; border-radius:12px; box-shadow:0 0 10px rgba(0,0,0,0.1); }
+    .title { text-align:center; font-size:26px; font-weight:bold; margin-bottom:15px; }
+
+    .mapa { position:relative; width:100%; height:650px; background:#d4f8d4; border-radius:12px; border:2px solid #aaa; }
+
+    .area { position:absolute; display:flex; align-items:center; justify-content:center; text-align:center; font-weight:bold; border-radius:8px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.08); padding:4px; }
+
+    .canteiro{ background:#ffefd0; }
+    .arbustos{ background:#b9efb2; }
+    .lago{ background:#8dd0ff; border-radius:50px; }
+    .pergolado{ background:#e7cfaa; }
+    .arvore{ background:#c9f7ff; border-radius:50%; }
+
+    .icone { position:absolute; width:38px; height:38px; font-size:22px; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:10px; box-shadow:0 4px 8px rgba(0,0,0,0.15); cursor:pointer; }
+    .lamp{ color:#f4c21f; }
+    .banco{ color:#8b5a2b; }
+
+    .pos { transform:translate(-50%, -50%); }
+
+    /* info box with animation */
+    #infoBox { position:fixed; top:50%; left:50%; transform:translate(-50%, -50%) scale(0.8); background:#fff; width:340px; padding:20px; border-radius:14px; box-shadow:0 15px 30px rgba(0,0,0,0.3); display:none; z-index:1000; opacity:0; transition:opacity 0.22s ease, transform 0.22s ease; }
+    #infoBox.show { display:block; opacity:1; transform:translate(-50%, -50%) scale(1); }
+
+    #closeBtn { margin-top:15px; padding:10px 18px; background:#e63946; color:#fff; font-weight:bold; border:none; border-radius:8px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.2); transition:0.2s; }
+    #closeBtn:hover { background:#ff4b5c; transform:scale(1.03); }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <div class="title">Jardim Interativo – Clique para ver informações</div>
+
+  <div class="mapa">
+
+    <!-- Áreas com informações detalhadas -->
+    <div class="area canteiro pos" style="left:15%; top:7%; width:25%; height:10%;" data-info="Canteiro decorativo: indicado usar flores como petúnias, beijinhos, vincas ou lírios. Manutenção semestral e adubação orgânica.">Canteiro</div>
+
+    <div class="area canteiro pos" style="left:85%; top:7%; width:25%; height:10%; transform:translate(-50%, -50%);" data-info="Canteiro para polinizadores: ideal usar lavanda, margaridas, sálvia, girassol-anão e manjericão para atrair abelhas e borboletas.">Canteiro</div>
+
+    <div class="area arbustos pos" style="left:6%; top:45%; width:12%; height:55%;" data-info="Rabo-de-Raposa: fácil manutenção. Espaçamento correto: 1,5m a 2m. Ideal usar cobertura morta para manter umidade.">Rabo-de-Raposa</div>
+
+    <div class="area arbustos pos" style="left:94%; top:45%; width:12%; height:55%; transform:translate(-50%, -50%);" data-info="Rabo-de-Raposa do lado direito: recomendado para barreiras naturais. Irrigação moderada 3x por semana.">Rabo-de-Raposa</div>
+
+    <div class="area lago pos" style="left:50%; top:32%; width:33%; height:15%;" data-info="Lago ornamental: usar plantas aquáticas como aguapé, lírio-do-brejo e alface-d'água. Pode incluir peixes como tilápia ou carpas.">Lago</div>
+
+    <div class="area arvore pos" style="left:38%; top:60%; width:8%; height:10%;" data-info="Arbusto: recomendado usar espécies como buxinho ou hibisco anão. Manter poda 2x ao ano.">Arbusto</div>
+
+    <div class="area arvore pos" style="left:50%; top:60%; width:8%; height:10%;" data-info="Arbusto ornamental: ideal para dividir espaços visualmente. Espécies sugeridas: jasmim-amarelo ou ixora.">Arbusto</div>
+
+    <div class="area arvore pos" style="left:62%; top:60%; width:8%; height:10%;" data-info="Arbusto complementar: use espécies coloridas como dracena ou mini-murta.">Arbusto</div>
+
+    <div class="area pergolado pos" style="left:50%; top:78%; width:36%; height:14%;" data-info="Pergolado: recomendado usar trepadeiras como jade, primavera ou tumbérgia. Pode adicionar bancos e iluminação quente.">Pergolado</div>
+
+    <div class="area canteiro pos" style="left:50%; top:93%; width:60%; height:10%;" data-info="Canteiro de sombra: ideal para lírio-da-paz, samambaias, asplênio e antúrio. Baixa necessidade de luz.">Canteiro de Sombra</div>
+
+    <!-- Luzes alinhadas com informações adicionais -->
+    <div class="icone lamp pos" style="left:30%; top:18%;" data-info="Spot LED 3000K: cria luz quente e aconchegante. Ideal para iluminar canteiros sem excesso.">💡</div>
+
+    <div class="icone lamp pos" style="left:70%; top:18%;" data-info="Balizador solar: econômico e sustentável. Ideal para caminhos e bordas.">💡</div>
+
+    <div class="icone lamp pos" style="left:50%; top:45%;" data-info="LED Direcionado: perfeito para destacar o lago à noite sem ofuscar.">💡</div>
+
+    <div class="icone lamp pos" style="left:50%; top:72%;" data-info="Fita LED no pergolado: usar LED quente 2700K para clima relaxante.">💡</div>
+
+    <!-- Bancos com descrições completas -->
+    <div class="icone banco pos" style="left:40%; top:85%;" data-info="Banco de madeira tratada: resistente ao sol e chuva. Ideal para ambientes naturais.">🪑</div>
+
+    <div class="icone banco pos" style="left:50%; top:85%;" data-info="Banco duplo: ideal para socialização. Pode ser usado por 2 a 3 alunos.">🪑</div>
+
+    <div class="icone banco pos" style="left:60%; top:85%;" data-info="Banco de concreto: alta durabilidade e baixa manutenção. Ótimo para escolas.">🪑</div>
+
+  </div>
+</div>
+
+<div id="infoBox" role="dialog" aria-modal="true">
+  <h2 id="infoTitle">Informação</h2>
+  <p id="infoText">Descrição</p>
+  <button id="closeBtn">Fechar</button>
+</div>
+
+<script>
+  // Seletores
+  const clicaveis = document.querySelectorAll('.area, .icone');
+  const box = document.getElementById('infoBox');
+  const title = document.getElementById('infoTitle');
+  const text = document.getElementById('infoText');
+  const closeBtn = document.getElementById('closeBtn');
+
+  // Função para abrir o box com animação
+  function showBox(el) {
+    const raw = (el.textContent || '').trim();
+    title.textContent = raw || 'Informação';
+    text.textContent = el.getAttribute('data-info') || 'Sem informação adicional.';
+    box.classList.add('show');
+    // ensure it's focusable for accessibility
+    box.setAttribute('tabindex','-1');
+    box.focus();
+  }
+
+  // Função para esconder o box com animação
+  function hideBox() {
+    box.classList.remove('show');
+    // after transition, set display none to keep same behavior
+    setTimeout(()=>{
+      box.style.display = 'none';
+      box.removeAttribute('tabindex');
+    }, 230);
+  }
+
+  // Inicial: quando a classe .show é adicionada, display:block deve existir
+  // Para garantir compatibilidade, ajustamos display antes de adicionar a classe
+  function prepareAndShow(el){
+    box.style.display = 'block';
+    // next tick: add class to animate
+    requestAnimationFrame(()=> showBox(el));
+  }
+
+  // Anexa listeners nos elementos clicáveis
+  clicaveis.forEach(el => {
+    el.addEventListener('click', e => {
+      e.stopPropagation();
+      prepareAndShow(el);
+    });
+  });
+
+  // Botão fechar — corrigido bloco de código para evitar erro de sintaxe
+  closeBtn.addEventListener('click', () => {
+    hideBox();
+  });
+
+  // Fecha ao clicar fora do box
+  window.addEventListener('click', e => {
+    if(e.target === box) hideBox();
+  });
+
+  // Fechar com ESC
+  window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') hideBox(); });
+</script>
+</body>
+</html>
